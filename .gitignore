@@ -43,4 +43,5 @@ next-env.d.ts
 
 # Add to .gitignore
 /public/*
-!public/favicon.ico   # (example: keep favicon)
+/public/*.mp4
+/public/*.webm
