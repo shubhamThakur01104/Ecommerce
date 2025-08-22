@@ -1,0 +1,33 @@
+.hoverBox {
+    position: relative;
+    overflow: hidden;
+}
+
+.hoverBox img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.hoverBox:hover img {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
+    transform: scale(1.2);
+
+}
+
+.boxHover:hover {
+    background-color: rgba(156, 153, 153, 0.466);
+    transition: all 0.5s ease-in-out;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.buttonHover:hover .hoverTarget {
+    color:red;
+    transition: all 0.3s ease-in-out;
+}
+

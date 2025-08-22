@@ -1,0 +1,22 @@
+
+.cardCategory{
+    color: gray;
+}
+
+.cardTitle{
+    color: black
+}
+
+.cardTitle:hover , .cardCategory:hover {
+    color: red;
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    width: fit-content;
+    height: fit-content;
+}
+
+.cardBox:hover img{
+    transform: scale(1.1);
+    transition: all 0.3s ease-in-out;
+    border-radius: 20px;
+}

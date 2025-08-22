@@ -1,0 +1,20 @@
+/* input.module.css */
+
+.inputBox {
+    border: none !important;
+    border-bottom: 2px solid #6d6d6d !important;
+    border-radius: 0 !important;
+    background-color: transparent !important;
+    font-family: 'Unbounded' !important;
+    color: #6d6d6d !important;
+    font-size: 0.9rem !important;
+    outline: none !important;
+    transition: border-color 0.3s ease !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+.inputBox:focus {
+    border-bottom-color: #654321 !important;
+    box-shadow: none !important;
+}

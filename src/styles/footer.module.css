@@ -1,0 +1,17 @@
+.footerLinks {
+    text-decoration: none !important;
+    color: white !important;
+    transition: color 0.3s ease;
+    width: fit-content;
+    font-size: 1rem;
+}
+
+.footerLinks:hover {
+    color: red !important;
+    cursor: pointer;
+}
+
+.footerLine {
+    color: white !important;
+    font-size: 0.8rem;
+}
