@@ -10,10 +10,16 @@ import '@mantine/core/styles.css';
 import React from 'react';
 const aboutUsBg = "/AboutUsBG.jpg"
 const page = () => {
-    const content = {}
+    const content = {
+        height: "60vh",
+        link: "About Us",
+        path: "aboutUs",
+        bg: aboutUsBg,
+        isImg:true
+    }
     return (
         <>
-            <Navbar link="About Us" bg={aboutUsBg} path="#aboutUs" content={content} />
+            <Navbar content={content} />
             <AboutUs />
             <MakingProcess />
             <ImageDisplay />

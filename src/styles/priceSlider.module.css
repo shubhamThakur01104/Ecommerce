@@ -1,0 +1,67 @@
+.track {
+    background-color: #333 !important;
+    height: 2px !important;
+    border-radius: 10px !important;
+}
+
+.bar {
+    background: linear-gradient(90deg, #ff4d4d, #ff9900) !important;
+    height: 2px !important;
+    border-radius: 10px !important;
+    cursor: default;
+}
+
+.thumb {
+    background: white !important;
+    border: 3px solid #ff4d4d !important;
+    width: 20px !important;
+    height: 20px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15) !important;
+}
+
+.thumb:hover {
+    width: 21.5px !important;
+    height: 21.5px !important;
+    cursor: grab;
+
+    .label {
+        display: block;
+        transition: all 1s ease-in-out;
+    }
+}
+
+.thumb:active {
+    cursor: grabbing !important;
+}
+
+.label {
+    position: absolute !important;
+    top: -45px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    background: #374151 !important;
+    color: white !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    padding: 6px 12px !important;
+    border-radius: 5px !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+    z-index: 1000 !important;
+    opacity: 1 !important;
+    display: none;
+    transition: all 1s ease-in-out;
+
+}
+
+.label::after {
+    content: "" !important;
+    position: absolute !important;
+    bottom: -8px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    border-width: 8px 6px 0 6px !important;
+    border-style: solid !important;
+    border-color: #374151 transparent transparent transparent !important;
+}

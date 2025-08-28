@@ -13,9 +13,16 @@ import React from 'react';
 const contactUsBg = "/ContactUsBackgroundImage.avif"
 
 const Contact = () => {
+    const content = {
+        height: "60vh",
+        bg: contactUsBg,
+        path: "contact",
+        link: "Contact Us",
+        isImg:"true"
+    }
     return (
         <>
-            <Navbar link="Contact Us" bg={contactUsBg} path="#contact" />
+            <Navbar content={content} />
             <ContactSection />
             <Form />
             <ContactDescription />

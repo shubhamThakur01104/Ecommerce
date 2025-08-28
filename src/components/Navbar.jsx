@@ -7,8 +7,10 @@ import { RxPerson } from "react-icons/rx";
 import { RiSearch2Line, RiHandbagLine } from "react-icons/ri";
 import DropDown from "./DropDown";
 import React, { useState } from "react";
+import { GoThumbsup } from "react-icons/go";
+import { FaTruckFast } from "react-icons/fa6";
 
-const Navbar = ({ link, bg, path , content }) => {
+const Navbar = ({ content }) => {
     const navFeatures = useHoverState();
     const navLinks = useHoverState();
     const navIcons = useHoverState();
@@ -30,7 +32,22 @@ const Navbar = ({ link, bg, path , content }) => {
         { icon: <RiHandbagLine size={20} /> },
     ];
 
-    const isCustom = Boolean(link && bg);
+    const speaciality = [
+        {
+            icon: <GoThumbsup size={17} />,
+            title: "High Quality",
+            details: "Every element is meticulously designed for superior aesthetics, function, and long-term satisfaction."
+
+        },
+        {
+            icon: <FaTruckFast size={20} />,
+            title: "Fast Delivery",
+            details: "Most orders delivered within 1–2 days, right to your doorstep."
+
+        },
+    ]
+
+    const isCustom = Boolean(content.link);
 
     // Shared style for all anchors (nav + breadcrumb)
     const linkStyle = (isHovered, isActive) => ({
@@ -38,7 +55,6 @@ const Navbar = ({ link, bg, path , content }) => {
         textDecoration: "none",
         cursor: "pointer",
         fontWeight: "600",
-        textShadow: "0px 2px 4px rgba(0,0,0,0.6)",
     });
 
     const [isHovered, setIsHovered] = useState(false)
@@ -48,10 +64,12 @@ const Navbar = ({ link, bg, path , content }) => {
             px="5.3rem"
             gap="xl"
             style={{
-                background: isCustom ? `url(${bg}) center/cover no-repeat` : "black",
-                color: "white",
-                minHeight: isCustom ? content?"100vh": "60vh" : "auto",
+                background: content.isImg ? `url(${content.bg})` : content.color,
+                color: content.fontColor ? content.fontColor : "white",
+                minHeight: content.height,
                 paddingTop: "2rem",
+                backgroundPosition: "center",
+                backgroundSize: "cover"
             }}
         >
             {/* Top nav with logo and features */}
@@ -70,7 +88,10 @@ const Navbar = ({ link, bg, path , content }) => {
                                 key={index}
                                 gap={5}
                                 style={{
-                                    color: isHovered || isActive ? "#ccc" : "white",
+
+                                    color: content.productDescription ?
+                                        (isHovered || isActive ? "#313131ff" : content.fontColor) :
+                                        (isHovered || isActive ? "#ccc" : "white"),
                                     cursor: "pointer",
                                 }}
                                 onMouseEnter={navFeatures.onEnter(index)}
@@ -103,7 +124,7 @@ const Navbar = ({ link, bg, path , content }) => {
                                     hoverIndex={navLinks.hoverIndex}
                                     onEnter={navLinks.onEnter}
                                     onLeave={navLinks.onLeave}
-                                    style={linkStyle(isHovered, isActive)}
+                                    // style={linkStyle(isHovered, isActive)}
                                 />
                             );
                         }
@@ -112,10 +133,11 @@ const Navbar = ({ link, bg, path , content }) => {
                                 pb="1rem"
                                 key={index}
                                 href={linkItem.href}
-                                style={linkStyle(isHovered, isActive)}
+                                // style={linkStyle(isHovered, isActive)}
                                 onMouseEnter={navLinks.onEnter(index)}
                                 onMouseLeave={navLinks.onLeave}
                                 onClick={() => navLinks.onClick(linkItem.name)}
+
                             >
                                 {linkItem.name}
                             </Anchor>
@@ -154,7 +176,7 @@ const Navbar = ({ link, bg, path , content }) => {
                             Home
                         </Anchor>
                         <Text fs={"0.9rem"}>&gt;</Text>
-                        <Anchor href={path} style={{
+                        <Anchor href={content.path} style={{
                             fontSize: "0.9rem",
                             textDecoration: "none",
                             color: isHovered ? "white" : "#ccc",
@@ -163,20 +185,66 @@ const Navbar = ({ link, bg, path , content }) => {
                             onMouseEnter={() => setIsHovered(true)}
                             onMouseLeave={() => setIsHovered(false)}
                         >
-                            {link}
+                            {content.link}
                         </Anchor>
                     </Flex>
-                    <Title
-                        order={1}
-                        style={{
-                            fontWeight: 700,
-                            marginTop: "0.5rem",
-                            color: "white",
-                            fontFamily: "Unbounded"
-                        }}
-                    >
-                        {link}
-                    </Title>
+                    {
+                        content.link === "Shop" ? <Flex>
+                            <Stack w={"65%"} gap={"xl"}>
+
+                                <Title w={"70%"} order={1} ff={"Unbounded"}>EXPLORE OUR AWESOME PRODUCTS</Title>
+                                <Text w={"70%"}>Discover a wide range of quality products at the best prices. Shop now with secure checkout and fast delivery.</Text>
+
+                                <Box style={{
+                                    width: "100%",
+                                    height: "1px",
+                                    backgroundColor: "grey"
+                                }}></Box>
+                                <Flex c={"white"} justify={"flex-start"} gap={"5rem"}>
+                                    {speaciality.map((ele, index) => {
+                                        return (
+                                            <Flex key={index} gap={20} w={"325px"} h={"fit-content"}>
+                                                <Flex align={"center"} style={{
+                                                    border: "2px solid white",
+                                                    borderRadius: "100%",
+                                                    width: "30px",
+                                                    height: "30px",
+                                                    padding: "5px",
+                                                }}>
+                                                    {ele.icon}
+                                                </Flex>
+
+                                                <Flex direction={"column"} gap={"md"}>
+                                                    <Title order={5}>
+                                                        {ele.title}
+                                                    </Title>
+                                                    <Text size={"0.90rem"} style={{
+                                                        lineHeight: "1.25rem"
+                                                    }}>
+                                                        {ele.details}
+                                                    </Text>
+                                                </Flex>
+                                            </Flex>
+                                        )
+                                    })}
+
+                                </Flex>
+                            </Stack>
+
+                        </Flex> :
+                            <Title
+                                order={1}
+                                style={{
+                                    fontWeight: 700,
+                                    marginTop: "0.5rem",
+                                    color: "white",
+                                    fontFamily: "Unbounded"
+                                }}
+                            >
+                                {content.link}
+                            </Title>
+                    }
+
                 </Flex>
             )}
         </Stack>

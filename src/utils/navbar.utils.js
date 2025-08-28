@@ -9,7 +9,7 @@ const baseStyle = {
 
 export const commonStyle = (isHovered, isActive) => ({
     ...baseStyle,
-    color: isActive || isHovered ? "white" : "grey",
+    color: isActive || isHovered ? "#ccc" : "white",
 });
 
 export const navLogoStyle = (isHovered) => ({
@@ -19,9 +19,9 @@ export const navLogoStyle = (isHovered) => ({
 
 
 export const buttonStyle = {
-    backgroundColor : "orange",
-    color : "white",
+    backgroundColor: "orange",
+    color: "white",
     size: "md",
-    radius : "sm",
+    radius: "sm",
     variant: "filled",
 }

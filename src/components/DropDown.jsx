@@ -67,8 +67,8 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                 }}
             >
                 <Flex>
-                    <Box w={"30%"} h={"100%"} className={styles.hoverBox} >
-                        <Image src="/bag1.jpg" w={"100%"} h={"100%"}
+                    <Box w={"30%"} h={"100vh"} className={styles.hoverBox} >
+                        <Image src="/bag1.jpg" w={"100vh"} h={"100%"}
                         />
                         <Flex pos={"absolute"} bottom={20} direction={"column"} gap={"1.25rem"} p={"2rem 3rem"} >
                             <Text fw={"600"} c={"white"} ff={"Unbounded"} size={"0.95rem"} lh={"md"}>

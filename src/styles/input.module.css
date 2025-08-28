@@ -1,5 +1,3 @@
-/* input.module.css */
-
 .inputBox {
     border: none !important;
     border-bottom: 2px solid #6d6d6d !important;
@@ -15,6 +13,39 @@
 }
 
 .inputBox:focus {
-    border-bottom-color: #654321 !important;
+    border-bottom-color: red !important;
     box-shadow: none !important;
+}
+
+.checkBox:hover .category {
+    color: brown !important;
+}
+
+.checkBox:hover .selectBox {
+    border-color: brown;
+}
+
+.checkBox:hover .quantity {
+    background-color: brown;
+    color: white !important;
+}
+
+
+.quantity {
+    border: 1px solid grey !important;
+    padding: 0 7px !important;
+    border-radius: 15px !important;
+    font-size: 0.8rem !important;
+    color: grey !important;
+}
+
+.category {
+    color: rgb(88, 88, 88) !important;
+    font-weight: 500 !important;
+}
+
+
+.title:hover{
+    color: red;
+    cursor: pointer;
 }
