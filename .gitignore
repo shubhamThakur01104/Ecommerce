@@ -42,8 +42,11 @@ next-env.d.ts
 
 
 # Add to .gitignore
-/public/*
-/public/*.mp4
-/public/*.webm
-/public/*.jpg
-/public/*.avif
+# /public/*
+# /public/*.mp4
+# /public/*.webm
+# /public/*.jpg
+# /public/*.avif
+public/*.mp4
+public/*.webm
+
