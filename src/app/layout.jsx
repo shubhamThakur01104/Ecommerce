@@ -33,7 +33,9 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <MantineProvider withGlobalStyles withNormalizeCSS
+        <MantineProvider 
+        withGlobalStyles
+         withNormalizeCSS
           theme={{
             fontFamily: "Plus Jakarta Sans, Unbounded",
           }}

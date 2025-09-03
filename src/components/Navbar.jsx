@@ -10,14 +10,14 @@ import React, { useState } from "react";
 import { GoThumbsup } from "react-icons/go";
 import { FaTruckFast } from "react-icons/fa6";
 
-const Navbar = ({ content }) => {
+const Navbar = ({ content, isDarkNav, subCategory }) => {
     const navFeatures = useHoverState();
     const navLinks = useHoverState();
     const navIcons = useHoverState();
 
     const features = [
-        { name: "My Wishlist", icon: <IoMdHeartEmpty /> },
-        { name: "Account", icon: <RxPerson /> },
+        { name: "My Wishlist", icon: <IoMdHeartEmpty />, link: "" },
+        { name: "Account", icon: <RxPerson />, link: "login" },
     ];
 
     const links = [
@@ -51,8 +51,9 @@ const Navbar = ({ content }) => {
 
     // Shared style for all anchors (nav + breadcrumb)
     const linkStyle = (isHovered, isActive) => ({
-        color: isHovered || isActive ? "#ccc" : "white",
-        textDecoration: "none",
+        color: content.productDescription ?
+            (isHovered || isActive ? "darkred" : content.fontColor) :
+            (isHovered || isActive ? "#ccc" : "white"), textDecoration: "none",
         cursor: "pointer",
         fontWeight: "600",
     });
@@ -69,7 +70,8 @@ const Navbar = ({ content }) => {
                 minHeight: content.height,
                 paddingTop: "2rem",
                 backgroundPosition: "center",
-                backgroundSize: "cover"
+                backgroundSize: "cover",
+                objectFit: "cover"
             }}
         >
             {/* Top nav with logo and features */}
@@ -90,18 +92,25 @@ const Navbar = ({ content }) => {
                                 style={{
 
                                     color: content.productDescription ?
-                                        (isHovered || isActive ? "#313131ff" : content.fontColor) :
+                                        (isHovered || isActive ? "darkred" : content.fontColor) :
                                         (isHovered || isActive ? "#ccc" : "white"),
                                     cursor: "pointer",
+
                                 }}
                                 onMouseEnter={navFeatures.onEnter(index)}
                                 onMouseLeave={navFeatures.onLeave}
                                 onClick={() => navFeatures.onClick(item.name)}
                             >
                                 {item.icon}
-                                <Text size="0.80rem" fw={700}>
+                                <Anchor href={item.link} size="0.80rem" fw={700} style={{
+                                    textDecoration: "none",
+                                    color: content.productDescription ?
+                                        (isHovered || isActive ? "darkred" : content.fontColor) :
+                                        (isHovered || isActive ? "#ccc" : "white"),
+                                    cursor: "pointer",
+                                }}>
                                     {item.name}
-                                </Text>
+                                </Anchor>
                             </Group>
                         );
                     })}
@@ -124,7 +133,7 @@ const Navbar = ({ content }) => {
                                     hoverIndex={navLinks.hoverIndex}
                                     onEnter={navLinks.onEnter}
                                     onLeave={navLinks.onLeave}
-                                    // style={linkStyle(isHovered, isActive)}
+                                    isDarkNav={isDarkNav}
                                 />
                             );
                         }
@@ -133,7 +142,7 @@ const Navbar = ({ content }) => {
                                 pb="1rem"
                                 key={index}
                                 href={linkItem.href}
-                                // style={linkStyle(isHovered, isActive)}
+                                style={linkStyle(isHovered, isActive)}
                                 onMouseEnter={navLinks.onEnter(index)}
                                 onMouseLeave={navLinks.onLeave}
                                 onClick={() => navLinks.onClick(linkItem.name)}
@@ -152,7 +161,9 @@ const Navbar = ({ content }) => {
                             <Box
                                 key={index}
                                 style={{
-                                    color: isHovered ? "red" : "white",
+                                    color: content.productDescription ?
+                                        (isHovered ? "darkred" : content.fontColor) :
+                                        (isHovered ? "red" : "white"), textDecoration: "none",
                                     cursor: "pointer",
                                 }}
                                 onMouseEnter={navIcons.onEnter(index)}
@@ -176,20 +187,38 @@ const Navbar = ({ content }) => {
                             Home
                         </Anchor>
                         <Text fs={"0.9rem"}>&gt;</Text>
-                        <Anchor href={content.path} style={{
+                        <Anchor href={content.path} c={subCategory ? "red" : (isHovered ? "white" : "#ccc")} style={{
                             fontSize: "0.9rem",
                             textDecoration: "none",
-                            color: isHovered ? "white" : "#ccc",
-                            fontWeight: "600"
+                            fontWeight: "500"
                         }}
                             onMouseEnter={() => setIsHovered(true)}
                             onMouseLeave={() => setIsHovered(false)}
                         >
                             {content.link}
                         </Anchor>
+                        {
+                            subCategory && (
+                                <>
+                                    <Text fs={"0.9rem"}>&gt;</Text>
+                                    <Anchor href={subCategory} style={{
+                                        fontSize: "0.9rem",
+                                        textDecoration: "none",
+                                        color: isHovered ? "white" : "#ccc",
+                                        fontWeight: "500"
+                                    }}
+                                        onMouseEnter={() => setIsHovered(true)}
+                                        onMouseLeave={() => setIsHovered(false)}
+                                    >
+                                        {subCategory}
+                                    </Anchor>
+                                </>
+                            )
+                        }
+
                     </Flex>
                     {
-                        content.link === "Shop" ? <Flex>
+                        content.link === "Shop" && !subCategory ? <Flex>
                             <Stack w={"65%"} gap={"xl"}>
 
                                 <Title w={"70%"} order={1} ff={"Unbounded"}>EXPLORE OUR AWESOME PRODUCTS</Title>
@@ -238,10 +267,11 @@ const Navbar = ({ content }) => {
                                     fontWeight: 700,
                                     marginTop: "0.5rem",
                                     color: "white",
-                                    fontFamily: "Unbounded"
+                                    fontFamily: "Unbounded",
+                                    textTransform: "uppercase"
                                 }}
                             >
-                                {content.link}
+                                {subCategory ? subCategory : content.link}
                             </Title>
                     }
 

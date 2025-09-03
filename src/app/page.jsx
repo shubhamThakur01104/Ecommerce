@@ -12,12 +12,12 @@ import FutureProducts from "@/sections/FutureProducts";
 export default function Home() {
   const content = {
     height: "auto",
-    color: "black"
+    color: "black",
   }
   return (
     <>
       <Stack gap={0}>
-        <Navbar content={content} />
+        <Navbar content={content} isDarkNav={true} />
         <HeroSection />
         <FeaturedProducts />
         <FutureProducts />

@@ -7,9 +7,9 @@ const baseStyle = {
     cursor: "pointer",
 };
 
-export const commonStyle = (isHovered, isActive) => ({
+export const commonStyle = (isHovered, isActive, isDarkNav) => ({
     ...baseStyle,
-    color: isActive || isHovered ? "#ccc" : "white",
+    color: !isDarkNav ? (isActive || isHovered ? "darkred" : "black") : (isActive || isHovered ? "#ccc" : "white"),
 });
 
 export const navLogoStyle = (isHovered) => ({

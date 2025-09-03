@@ -127,6 +127,8 @@ const DisplayProducts = () => {
             <Flex p={"5.5rem"} gap={"3rem"} style={{
                 minHeight: "110vh",
                 width: "100%",
+                backgroundColor: "white",
+                color: "black"
             }}>
                 <Stack w={"20%"} gap={"3rem"}>
                     <Stack>
@@ -223,6 +225,7 @@ const DisplayProducts = () => {
                             classNames={{
                                 input: inputStyle.inputBox,
                             }}
+                            c={"black"}
                         />
 
 
@@ -239,14 +242,18 @@ const DisplayProducts = () => {
                         justify="center"
                         h={"object-fit"}
                         left="50%"
-                        bottom={"0"}
+                        style={{
+                            position: "absolute",
+                            left: "50%",
+                            transform: "translate(-50%)",
+                            bottom: 0
+                        }}
                     >
                         <Pagination
                             total={Math.ceil(data.length / productPerPage)}
                             value={page}
                             onChange={setPage}
                             mt="md"
-                            color={"red"}
                             style={{ margin: "auto" }}
                         />
                     </Flex>

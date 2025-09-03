@@ -19,7 +19,7 @@ const page = () => {
     }
     return (
         <>
-            <Navbar content={content} />
+            <Navbar content={content} isDarkNav={"false"} />
             <AboutUs />
             <MakingProcess />
             <ImageDisplay />

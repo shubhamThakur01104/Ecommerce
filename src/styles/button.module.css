@@ -1,0 +1,10 @@
+.buttonStyle {
+    border: 1px solid grey;
+    color: gray;
+    border-radius: 10px;
+}
+
+.buttonStyle:hover .buttonText {
+
+        color: darkred;
+}

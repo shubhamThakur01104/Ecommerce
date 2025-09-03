@@ -8,7 +8,7 @@ import ButtonComponent from './Button';
 import styles from "@/styles/image.module.css"
 import { FaArrowRight } from "react-icons/fa6";
 
-const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, onClick }) => {
+const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, onClick, isDarkNav }) => {
     const [isDropdownHovered, setIsDropdownHovered] = useState(false);
 
     const handleEnter = () => {
@@ -38,7 +38,7 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                 <Anchor
                     pb={"1rem"}
                     href={href}
-                    style={commonStyle(finalHoverState, isActive)}
+                    style={commonStyle(finalHoverState, isActive, isDarkNav)}
                     onMouseEnter={handleEnter}
                     onMouseLeave={handleLeave}
                     onClick={() => onClick(name)}
@@ -67,24 +67,36 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                 }}
             >
                 <Flex>
-                    <Box w={"30%"} h={"100vh"} className={styles.hoverBox} >
-                        <Image src="/bag1.jpg" w={"100vh"} h={"100%"}
-                        />
-                        <Flex pos={"absolute"} bottom={20} direction={"column"} gap={"1.25rem"} p={"2rem 3rem"} >
+                    <Box
+                        w={"30%"}
+                        h={"100%"}
+                        className={styles.boxContainer}
+                        style={{ overflow: "hidden", position: "relative" }}
+                    >
+                        <Image src="/bag1.jpg" w={"100%"} h={"100%"} className={styles.shopBox} />
+
+                        <Flex
+                            pos={"absolute"}
+                            bottom={20}
+                            direction={"column"}
+                            gap={"1.25rem"}
+                            p={"2rem 3rem"}
+                        >
                             <Text fw={"600"} c={"white"} ff={"Unbounded"} size={"0.95rem"} lh={"md"}>
-                                YOU WILL LOVE THIS AWESOME HANDCRAFT
+                                YOU WILL LOVE THIS <br /> AWESOME HANDCRAFT
                             </Text>
                             <ButtonComponent data={"More Info"} />
                         </Flex>
-
                     </Box>
+
+
                     <Box w={"70%"} h={"100%"}>
                         <Flex px={"3rem"} direction={"column"}>
                             <Grid py={"xl"}>
                                 {
                                     data.map((ele, index) => {
                                         return (
-                                            <Grid.Col key={index} span={4} p={"1.85rem"} className={styles.boxHover}>
+                                            <Grid.Col key={index} span={4} p={"1.85rem"} className={styles.boxHover} c={"black"}>
                                                 <Flex direction={"column"} gap={"md"}>
                                                     <Image src={ele.logo} w={"30px"} h={"30px"} />
                                                     <Title order={4}>
@@ -109,7 +121,7 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                     </Box>
                 </Flex>
             </HoverCard.Dropdown>
-        </HoverCard>
+        </HoverCard >
     );
 };
 

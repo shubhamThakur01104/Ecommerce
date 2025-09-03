@@ -1,11 +1,12 @@
 .hoverBox {
-    /* width: 250px !important;
-    height: 200px !important; */
+    width: 250px !important;
+    height: 200px !important;
     position: relative !important;
     border-radius: 15px !important;
     overflow: hidden !important;
     transition: all 3s ease-in-out;
 }
+
 
 .cardBox:hover .cardImage {
     transform: scale(1.2);
@@ -14,7 +15,7 @@
 .cardImage {
     background-position: center !important;
     background-size: cover !important;
-    border-radius: 15px !important;
+    border-radius: 10px !important;
     width: 325px !important;
     height: 250px !important;
     transition: all 0.5s ease-in-out;
@@ -59,4 +60,15 @@
 
 .cardBox:hover .IconBox {
     bottom: 15;
+}
+
+.shopBox {
+    transition: transform 0.5s ease-in-out;
+    border-radius: 15px !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.boxContainer:hover .shopBox {
+    transform: scale(1.1);
 }

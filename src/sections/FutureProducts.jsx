@@ -5,11 +5,11 @@ import React from 'react';
 
 const FutureProducts = () => {
     return (
-        <Flex p="5rem 0 0" direction="column" gap="xl">
-            <Text p="0 5rem" c="red" size="0.8rem">
+        <Flex p="5rem 0 0" direction="column" gap="xl" bg={"white"}>
+            <Text p="0 5.3rem" c="red" size="0.8rem">
                 WHAT'S NEW
             </Text>
-            <Title ff="Unbounded" p="0 5rem" order={1}>
+            <Title ff="Unbounded" p="0 5.3rem" order={1} c={"black"}>
                 NEW COLLECTION
             </Title>
 

@@ -18,11 +18,11 @@ const Contact = () => {
         bg: contactUsBg,
         path: "contact",
         link: "Contact Us",
-        isImg:"true"
+        isImg: "true"
     }
     return (
         <>
-            <Navbar content={content} />
+            <Navbar content={content} isDarkNav={true} />
             <ContactSection />
             <Form />
             <ContactDescription />

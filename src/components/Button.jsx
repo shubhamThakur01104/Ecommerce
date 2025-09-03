@@ -3,9 +3,9 @@
 import React from 'react'
 import { Button } from '@mantine/core'
 
-const ButtonComponent = ({ data, width, color, textColor }) => {
+const ButtonComponent = ({ data, width, color, textColor, height , size }) => {
     return (
-        <Button w={width ? "100%" : "fit-content"} c={textColor} variant="filled" ff={"Plus Jakarta Sans"} color={color ? color : "orange"} radius={"md"} size="md">{data}</Button>
+        <Button w={width ? "100%" : "fit-content"} h={height} c={textColor} variant="filled" ff={"Plus Jakarta Sans"} color={color ? color : "orange"} radius={"md"} size={size ? size : "md"}>{data}</Button>
     )
 }
 
