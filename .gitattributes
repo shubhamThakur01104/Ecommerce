@@ -10,3 +10,7 @@ public/Leather.mp4 filter=lfs diff=lfs merge=lfs -text
 public/ShoesDelivery.mp4 filter=lfs diff=lfs merge=lfs -text
 public/GlassPackaging.mp4 filter=lfs diff=lfs merge=lfs -text
 public/PerfumePackaging.mp4 filter=lfs diff=lfs merge=lfs -text
+public/BagPackaging.mp4 filter=lfs diff=lfs merge=lfs -text
+public/GlassDelivery.mp4 filter=lfs diff=lfs merge=lfs -text
+public/PerfumeDelivery.mp4 filter=lfs diff=lfs merge=lfs -text
+public/Video1.mp4 filter=lfs diff=lfs merge=lfs -text
