@@ -4,3 +4,9 @@
 *.avif filter=lfs diff=lfs merge=lfs -text
 *.png filter=lfs diff=lfs merge=lfs -text
 *.jpeg filter=lfs diff=lfs merge=lfs -text
+public/Perfume.webm filter=lfs diff=lfs merge=lfs -text
+public/Glass.mp4 filter=lfs diff=lfs merge=lfs -text
+public/Leather.mp4 filter=lfs diff=lfs merge=lfs -text
+public/ShoesDelivery.mp4 filter=lfs diff=lfs merge=lfs -text
+public/GlassPackaging.mp4 filter=lfs diff=lfs merge=lfs -text
+public/PerfumePackaging.mp4 filter=lfs diff=lfs merge=lfs -text
