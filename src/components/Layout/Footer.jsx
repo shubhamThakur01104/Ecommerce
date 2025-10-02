@@ -1,6 +1,6 @@
 import { Anchor, Box, Flex, Title, Text, Divider } from '@mantine/core'
 import React from 'react'
-import styles from "../styles/footer.module.css"
+import styles from "@/styles/footer.module.css"
 
 const Footer = () => {
     const footerData = [

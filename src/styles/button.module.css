@@ -2,9 +2,14 @@
     border: 1px solid grey;
     color: gray;
     border-radius: 10px;
+    transition: all 0.3s ease;
 }
 
 .buttonStyle:hover .buttonText {
+    color: darkred;
+}
 
-        color: darkred;
+.buttonStyle:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
 }

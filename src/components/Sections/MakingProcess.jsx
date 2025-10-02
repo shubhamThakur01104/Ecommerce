@@ -1,4 +1,4 @@
-import Sourcing from '@/components/Sourcing'
+import Sourcing from '@/components/UI/Sourcing.jsx'
 import { Box, Flex, Title, Stack } from '@mantine/core'
 import React from 'react'
 

@@ -1,7 +1,8 @@
+"use client"
 import { Text, Flex, Title, Input, Textarea } from '@mantine/core';
 import React from 'react';
-import ButtonComponent from './Button';
-import styles from "../styles/input.module.css";
+import ButtonComponent from './Button.jsx';
+import styles from "@/styles/input.module.css";
 
 const Form = () => {
     return (

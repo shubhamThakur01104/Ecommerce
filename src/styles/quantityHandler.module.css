@@ -29,3 +29,15 @@
     background-color: darkorange !important;
     color: white !important;
 }
+
+.decre:disabled,
+.incre:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.decre:disabled:hover,
+.incre:disabled:hover {
+    background-color: transparent !important;
+    color: inherit !important;
+}

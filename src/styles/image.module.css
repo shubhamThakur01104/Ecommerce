@@ -72,3 +72,12 @@
 .boxContainer:hover .shopBox {
     transform: scale(1.1);
 }
+
+/* Loading state for icons */
+.loadingIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+}

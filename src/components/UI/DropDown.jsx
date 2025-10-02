@@ -4,12 +4,17 @@ import { HoverCard, Anchor, Text, Group, Box, Flex, BackgroundImage, Image, Grid
 import { IoChevronDown } from "react-icons/io5";
 import { commonStyle } from '@/utils/navbar.utils';
 import { useState } from 'react';
-import ButtonComponent from './Button';
+import ButtonComponent from './Button.jsx';
 import styles from "@/styles/image.module.css"
 import { FaArrowRight } from "react-icons/fa6";
+import Link from 'next/link';
+import { useRouter } from "next/navigation";
 
-const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, onClick, isDarkNav }) => {
+
+const DropDown = ({ index, name, isHovered, isActive, onEnter, onLeave, onClick, isDarkNav }) => {
     const [isDropdownHovered, setIsDropdownHovered] = useState(false);
+    const router = useRouter()
+
 
     const handleEnter = () => {
         onEnter(index)(); // since it's a curried function
@@ -35,9 +40,8 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
     return (
         <HoverCard width={280} shadow="md" openDelay={0} closeDelay={0} withinPortal>
             <HoverCard.Target>
-                <Anchor
+                <Box
                     pb={"1rem"}
-                    href={href}
                     style={commonStyle(finalHoverState, isActive, isDarkNav)}
                     onMouseEnter={handleEnter}
                     onMouseLeave={handleLeave}
@@ -48,7 +52,7 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                         <Text fw={"600"}>{name}</Text>
                         <IoChevronDown size={12} />
                     </Group>
-                </Anchor>
+                </Box>
             </HoverCard.Target>
 
             <HoverCard.Dropdown
@@ -58,7 +62,7 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                 w={"88vw"}
                 h={"80vh"}
                 pos={"absolute"}
-                top={130}
+                top={135}
                 m={"0 5rem"}
                 style={{
                     borderRadius: "10px",
@@ -85,7 +89,10 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                             <Text fw={"600"} c={"white"} ff={"Unbounded"} size={"0.95rem"} lh={"md"}>
                                 YOU WILL LOVE THIS <br /> AWESOME HANDCRAFT
                             </Text>
-                            <ButtonComponent data={"More Info"} />
+                            <Link href={"/shop"} >
+                                <ButtonComponent data={"More Info"} />
+                            </Link>
+
                         </Flex>
                     </Box>
 
@@ -97,30 +104,29 @@ const DropDown = ({ index, name, href, isHovered, isActive, onEnter, onLeave, on
                                     data.map((ele, index) => {
                                         return (
                                             <Grid.Col key={index} span={4} p={"1.85rem"} className={styles.boxHover} c={"black"}>
-                                                <Flex direction={"column"} gap={"md"}>
-                                                    <Image src={ele.logo} w={"30px"} h={"30px"} />
-                                                    <Title order={4}>
-                                                        {ele.name}
-                                                    </Title>
-                                                    <Text size={"0.85rem"}>
-                                                        {ele.description}
-                                                    </Text>
-                                                </Flex>
+                                                <Link href={`/shop/${ele.name.toLowerCase()}`} style={{ textDecoration: "none", color: "inherit" }}>
+                                                    <Flex direction="column" gap="md">
+                                                        <Image src={ele.logo} w="30px" h="30px" />
+                                                        <Title order={4}>{ele.name}</Title>
+                                                        <Text size="0.85rem">{ele.description}</Text>
+                                                    </Flex>
+                                                </Link>
                                             </Grid.Col>
                                         )
                                     })
                                 }
                             </Grid>
                             <Flex c={"gray"} align={"center"} justify={"center"} className={styles.buttonHover} w={"fit-content"} h={"fit-content"} gap={"lg"}>
-                                <Button p={"0"} m={"0"} className={styles.hoverTarget} color={"gray"} size={"xl"} variant='transparent' >
-                                    View All Products
-                                </Button>
+
+                                <Link href="/shop"><Button p={"0"} m={"0"} className={styles.hoverTarget} color={"gray"} size={"xl"} variant='transparent' onClick={() => router.replace("/shop")}>View All Products</Button></Link>
+
+
                                 <FaArrowRight size={"20"} className={styles.hoverTarget} />
                             </Flex>
                         </Flex>
                     </Box>
                 </Flex>
-            </HoverCard.Dropdown>
+            </HoverCard.Dropdown >
         </HoverCard >
     );
 };

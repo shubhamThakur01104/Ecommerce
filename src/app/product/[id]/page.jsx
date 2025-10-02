@@ -1,36 +1,30 @@
 "use client"
 
-import Navbar from '@/components/Navbar'
-import { Box, Image, Modal, Flex, Text, Stack, Title, Button, Divider } from '@mantine/core';
+import Navbar from '@/components/Layout/Navbar.jsx'
+import { Box, Image, Modal, Flex, Text, Stack, Title, Button, Divider, Loader } from '@mantine/core';
 import '@mantine/core/styles.css';
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useDisclosure } from '@mantine/hooks';
 import { MdOutlineZoomIn } from "react-icons/md";
-import ButtonComponent from '@/components/Button';
-import IncreaseDecrease from '@/utils/IncreaseDecrease';
-import { FaRegHeart } from "react-icons/fa";
+import ButtonComponent from '@/components/UI/Button.jsx';
+import IncreaseDecrease from '@/utils/IncreaseDecrease.jsx';
+import { FaRegHeart, FaHeart } from "react-icons/fa";
 import { FaCircleCheck } from "react-icons/fa6";
+import { useParams } from 'next/navigation';
+import { useDispatch, useSelector } from 'react-redux';
+import { addToCart } from '@/store/slices/cartSlice.js';
+import { addToFavorites, removeFromFavorites } from '@/store/slices/favoritesSlice.js';
 
 import styles from "@/styles/button.module.css"
-import Footer from '@/components/Footer';
-import Features from '@/components/Features';
-import ProductCard from '@/components/ProductCard';
-
-
+import Footer from '@/components/Layout/Footer.jsx';
+import Features from '@/components/UI/Features.jsx';
+import ProductCard from '@/components/Product/ProductCard.jsx';
+import productData from '@/data/productData.json';
 
 const paymentImg1 = "/Payment1.png"
 const paymentImg2 = "/Payment2.png"
 const paymentImg3 = "/Payment3.png"
 const paymentImg4 = "/Payment4.png"
-const img = "/Perfume8.jpg"
-
-const product = {
-    title: "Dior Sauvage Eau de Parfum",
-    price: "₹8,499",
-    description: `Dior Sauvage Eau de Parfum is a fresh yet powerful fragrance with citrusy bergamot at the top and spicy pepper notes that bring energy and intensity.
-
-It settles into warm amberwood and smooth vanilla, making it versatile for both everyday wear and special occasions.`
-};
 
 const speciality = [
     " Premium Quality",
@@ -42,7 +36,24 @@ const paymentLogo = [
     paymentImg1, paymentImg2, paymentImg3, paymentImg4
 ]
 
-const page = ({ category }) => {
+const page = () => {
+    const params = useParams();
+    const productId = params?.id;
+    const dispatch = useDispatch();
+    const [quantity, setQuantity] = useState(1);
+
+    // Get favorites from Redux store
+    const favoriteItems = useSelector((state) => state.favorites.items);
+    const [isFavorite, setIsFavorite] = useState(false);
+
+    const [product, setProduct] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [selectedImage, setSelectedImage] = useState(0); // Track selected image index
+    
+    // Loading states for cart and wishlist operations
+    const [cartLoading, setCartLoading] = useState(false);
+    const [wishlistLoading, setWishlistLoading] = useState(false);
+
     const content = {
         color: "white",
         height: "fit-content",
@@ -52,14 +63,135 @@ const page = ({ category }) => {
     const [opened, { open, close }] = useDisclosure(false);
     const [zoom, setZoom] = useState(false)
 
+    useEffect(() => {
+        if (productId) {
+            // Try to find the product by ID, handling both string and number comparisons
+            const foundProduct = productData.find(item => {
+                // Handle both string and number comparisons
+                return item.id === parseInt(productId) || item.id.toString() === productId;
+            });
+
+            if (foundProduct) {
+                const formattedProduct = {
+                    id: foundProduct.id,
+                    title: foundProduct.title,
+                    price: foundProduct.price,
+                    description: foundProduct.description,
+                    category: foundProduct.category,
+                    images: foundProduct.images,
+                    brand: foundProduct.brand,
+                    rating: foundProduct.rating,
+                    inStock: foundProduct.inStock,
+                    quantity: foundProduct.quantity
+                };
+                setProduct(formattedProduct);
+                // Set the first image as selected by default
+                setSelectedImage(0);
+            }
+            setLoading(false);
+        }
+    }, [productId]);
+
+    // Check if product is in favorites
+    useEffect(() => {
+        if (product) {
+            const inFavorites = favoriteItems.some(item => item.id === product.id);
+            setIsFavorite(inFavorites);
+        }
+    }, [favoriteItems, product]);
+
+    // Handle quantity change
+    const handleQuantityChange = (newQuantity) => {
+        setQuantity(newQuantity);
+    };
+
+    // Add handleAddToCart function
+    const handleAddToCart = () => {
+        if (product) {
+            setCartLoading(true);
+            // Format product data to match cartSlice expectations
+            const productToAdd = {
+                id: product.id,
+                name: product.title,
+                title: product.title,
+                price: product.price,
+                images: product.images,
+                inStock: product.inStock,
+                quantity: quantity // Use the selected quantity
+            };
+            dispatch(addToCart(productToAdd));
+            
+            // Reset loading state after a short delay to show loading indicator
+            setTimeout(() => {
+                setCartLoading(false);
+            }, 500);
+        }
+    };
+
+    // Handle wishlist toggle
+    const handleToggleWishlist = () => {
+        if (product) {
+            setWishlistLoading(true);
+            if (isFavorite) {
+                dispatch(removeFromFavorites(product.id));
+            } else {
+                // Format product data to match favoritesSlice expectations
+                const productToAdd = {
+                    id: product.id,
+                    name: product.title,
+                    title: product.title,
+                    price: product.price,
+                    images: product.images,
+                    inStock: product.inStock,
+                    category: product.category
+                };
+                dispatch(addToFavorites(productToAdd));
+            }
+            // Update local state immediately for UI feedback
+            setIsFavorite(!isFavorite);
+            
+            // Reset loading state after a short delay to show loading indicator
+            setTimeout(() => {
+                setWishlistLoading(false);
+            }, 500);
+        }
+    };
+
+    // Handle image selection
+    const handleImageSelect = (index) => {
+        setSelectedImage(index);
+    };
+
+    if (loading) {
+        return (
+            <>
+                <Navbar content={content} isDarkNav={false} />
+                <Flex w={"100%"} h={"100vh"} align={"center"} justify={"center"} bg={"white"}>
+                    <Loader size="md" color="black" />
+                </Flex>
+            </>
+        );
+    }
+
+    if (!product) {
+        return (
+            <>
+                <Navbar content={content} isDarkNav={false} />
+                <Flex w={"100%"} h={"100vh"} align={"center"} justify={"center"} bg={"white"}>
+                    <Text>Product not found</Text>
+                </Flex>
+            </>
+        );
+    }
+
     return (
         <>
             <Navbar content={content} isDarkNav={false} />
-            {/* Image display */}
             <Stack px={"5.3rem"} gap={"xl"}
                 bg={"white"} c={"black"}
             >
-                <Flex w={"100%"} h={"100vh"} align={"center"} justify={"center"}>
+                {/* Main Image Display */}
+                <Flex w={"100%"} h={"70vh"} align={"center"} justify={"center"} pos={"relative"}>
                     <Modal
                         opened={opened}
                         onClose={close}
@@ -75,67 +207,135 @@ const page = ({ category }) => {
                         }}
                     >
                         <Flex align={"center"} justify={"center"} w={"100%"} h={"100vh"}>
-                            <Flex pos={"absolute"} top={20} right={20} align={"center"} gap={"md"} w={"fit-content"} 
-                            >
+                            <Flex pos={"absolute"} top={20} right={20} align={"center"} gap={"md"} w={"fit-content"}>
                                 {
                                     !zoom &&
                                     <>
                                         <MdOutlineZoomIn color='black' size={"1.4rem"} fontWeight={"500"} onClick={() => setZoom(!zoom)} />
                                         <Text size={"1.5rem"} onClick={close} style={{
                                             cursor: "pointer",
-                                            color:"black"
+                                            color: "black"
                                         }}> ✖</Text>
                                     </>
                                 }
                             </Flex>
 
-                            <Image src={img} onClick={() => setZoom(!zoom)} style={{
+                            <Image src={product.images[selectedImage]} onClick={() => setZoom(!zoom)} style={{
                                 width: zoom ? "100%" : "70%",
                                 cursor: zoom ? "zoom-out" : "zoom-in"
                             }} />
                         </Flex>
-
                     </Modal>
-                    <Image w={"100%"} h={"80vh"} src={img} onClick={open} style={{
-                        backgroundPosition: "center",
-                        backgroundSize: "cover",
-                        borderRadius: "15px",
-                        cursor: "zoom-in"
-                    }} />
+                    <Box 
+                        w={"100%"} 
+                        h={"100%"} 
+                        onClick={open} 
+                        style={{
+                            backgroundPosition: "center",
+                            backgroundSize: "cover",
+                            backgroundImage: `url(${product.images[selectedImage]})`,
+                            borderRadius: "15px",
+                            cursor: "zoom-in",
+                            transition: "transform 0.3s ease",
+                        }}
+                        onMouseEnter={(e) => {
+                            e.currentTarget.style.transform = "scale(1.02)";
+                        }}
+                        onMouseLeave={(e) => {
+                            e.currentTarget.style.transform = "scale(1)";
+                        }}
+                    />
                 </Flex>
 
-                {/*  Product Description  */}
+                {/* Thumbnail Images in a Row */}
+                <Flex w={"100%"} gap={"4rem"} justify={"center"} wrap={"wrap"}>
+                    {product.images.map((image, index) => (
+                        <Box
+                            key={index}
+                            onClick={() => handleImageSelect(index)}
+                            style={{
+                                border: selectedImage === index ? "3px solid orange" : "1px solid #e0e0e0",
+                                borderRadius: "8px",
+                                cursor: "pointer",
+                                padding: "5px",
+                                transition: "all 0.3s ease",
+                                width: "120px",
+                                height: "120px",
+                                backgroundPosition: "center",
+                                backgroundSize: "cover",
+                                backgroundImage: `url(${image})`,
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.transform = "scale(1.05)";
+                                e.currentTarget.style.boxShadow = "0 4px 8px rgba(0,0,0,0.2)";
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.transform = "scale(1)";
+                                e.currentTarget.style.boxShadow = "none";
+                            }}
+                        />
+                    ))}
+                </Flex>
+
                 <Flex
                     style={{
                         border: "1px solid gray",
-                        height: "80vh",
+                        minHeight: "40vh",
                         borderRadius: "15px",
                         width: "100%",
                     }}
                 >
-                    {/* Left section */}
                     <Stack w="55%" p="xl" gap="xl" >
                         <Title order={3} ff="Unbounded">{product.title}</Title>
-                        <Text size="1.2rem" fw={700}>{product.price}</Text>
+                        <Text size="1.2rem" fw={700}>${product.price.toFixed(2)}</Text>
                         <Text style={{ whiteSpace: "pre-line" }}>{product.description}</Text>
 
                         <Flex gap="md">
-                            <IncreaseDecrease />
-                            <ButtonComponent data="Add To Cart" width />
+                            <IncreaseDecrease 
+                                initialValue={quantity}
+                                onQuantityChange={handleQuantityChange}
+                            />
+                            <ButtonComponent 
+                                data={cartLoading ? "Adding..." : "Add To Cart"} 
+                                width 
+                                onClick={handleAddToCart} 
+                                disabled={cartLoading}
+                            />
+                            {cartLoading && (
+                                <Loader size="md" color="black" style={{ marginLeft: '10px' }} />
+                            )}
                         </Flex>
                     </Stack>
 
-                    {/* Vertical divider */}
                     <Divider size="xs" orientation="vertical" />
 
-                    {/* Right section */}
                     <Stack w="45%" p="xl" gap="xl">
-                        <Button w="fit-content" variant="outline"
+                        <Button 
+                            w="fit-content" 
+                            variant="outline"
                             className={styles.buttonStyle}
+                            onClick={handleToggleWishlist}
+                            style={{
+                                transition: "all 0.3s ease",
+                                backgroundColor: isFavorite ? "#ffebee" : "transparent"
+                            }}
+                            onMouseEnter={(e) => {
+                                e.currentTarget.style.transform = "scale(1.05)";
+                            }}
+                            onMouseLeave={(e) => {
+                                e.currentTarget.style.transform = "scale(1)";
+                            }}
+                            disabled={wishlistLoading}
                         >
                             <Flex align="center" gap="md" className={styles.buttonText}>
-                                <FaRegHeart />
-                                Wishlist
+                                {wishlistLoading ? (
+                                    <Loader size="md" color="black" />
+                                ) : isFavorite ? (
+                                    <FaHeart color="red" size={20} />
+                                ) : (
+                                    <FaRegHeart size={20} />
+                                )}
+                                {wishlistLoading ? "Updating..." : isFavorite ? "Remove from Wishlist" : "Add to Wishlist"}
                             </Flex>
                         </Button>
 
@@ -145,7 +345,7 @@ const page = ({ category }) => {
                             <Text ff="Unbounded" fw={400}>CATEGORY</Text>
                             <Text>:</Text>
                             <Text ff="Unbounded" c="gray">
-                                {category ? category : "PERFUME"}
+                                {product.category}
                             </Text>
                         </Flex>
 
@@ -196,10 +396,21 @@ const page = ({ category }) => {
                 <Stack gap={"xl"} w={"100%"} my={"xl"}>
                     <Title order={3} fw={"700"} ff={"Unbounded"}>Related Products</Title>
                     <Flex justify={"space-between"}>
-                        <ProductCard />
-                        <ProductCard />
-                        <ProductCard />
-                        <ProductCard />
+                        {productData
+                            .filter(item => item.category === product.category && item.id !== product.id)
+                            .slice(0, 4)
+                            .map((item, index) => (
+                                <ProductCard
+                                    key={item.id}
+                                    category={item.category}
+                                    id={item.id}
+                                    price={`$${item.price.toFixed(2)}`}
+                                    img={item.images[0]}
+                                    title={item.title}
+                                    productData={item} // Pass complete product data
+                                />
+                            ))
+                        }
                     </Flex>
                 </Stack>
             </Stack>

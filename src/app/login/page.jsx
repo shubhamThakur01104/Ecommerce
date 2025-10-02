@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from 'react'
 import '@mantine/core/styles.css';
 import { Anchor, Box, Flex, Group, Input, Stack, Text, Title } from '@mantine/core';
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/UI/Button.jsx';
 import "@/styles/form.module.css"
+import Link from 'next/link';
 
 
 
@@ -77,11 +78,11 @@ const page = () => {
                             <Text size="sm" c="dimmed">
                                 Create an account?
                             </Text>
-                            <Anchor href="signup" size="sm" fw={500} style={{
+                            <Link href="signup" size="sm" fw={500} style={{
                                 textDecoration: "none"
                             }}>
                                 Sign Up
-                            </Anchor>
+                            </Link>
                         </Flex>
                     </Flex>
                 </Stack>

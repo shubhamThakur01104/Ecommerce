@@ -1,22 +1,29 @@
 "use client";
 
-import { useHoverState } from "@/hooks/useHoverState";
-import { Anchor, Flex, Group, Stack, Text, Box, Title } from "@mantine/core";
-import { IoMdHeartEmpty } from "react-icons/io";
+import { useHoverState } from "@/hooks/useHoverState.js";
+import { Flex, Group, Stack, Text, Box, Title } from "@mantine/core";
+import { IoMdHeart, IoMdHeartEmpty } from "react-icons/io";
 import { RxPerson } from "react-icons/rx";
 import { RiSearch2Line, RiHandbagLine } from "react-icons/ri";
-import DropDown from "./DropDown";
+import DropDown from "../UI/DropDown.jsx";
 import React, { useState } from "react";
 import { GoThumbsup } from "react-icons/go";
 import { FaTruckFast } from "react-icons/fa6";
+import AddToCart from "@/modals/AddToCart.modal.jsx";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useSelector } from 'react-redux';
 
 const Navbar = ({ content, isDarkNav, subCategory }) => {
     const navFeatures = useHoverState();
     const navLinks = useHoverState();
     const navIcons = useHoverState();
+    const router = useRouter();
+    
+    // Get favorite items count from Redux store
+    const favoriteItems = useSelector((state) => state.favorites.items);
 
     const features = [
-        { name: "My Wishlist", icon: <IoMdHeartEmpty />, link: "" },
         { name: "Account", icon: <RxPerson />, link: "login" },
     ];
 
@@ -25,11 +32,6 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
         { name: "Shop", href: "shop" },
         { name: "About Us", href: "aboutUs" },
         { name: "Contact Us", href: "contact" },
-    ];
-
-    const icons = [
-        { icon: <RiSearch2Line size={20} /> },
-        { icon: <RiHandbagLine size={20} /> },
     ];
 
     const speaciality = [
@@ -58,7 +60,7 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
         fontWeight: "600",
     });
 
-    const [isHovered, setIsHovered] = useState(false)
+    const [isHovered, setIsHovered] = useState(false);
 
     return (
         <Stack
@@ -102,7 +104,7 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
                                 onClick={() => navFeatures.onClick(item.name)}
                             >
                                 {item.icon}
-                                <Anchor href={item.link} size="0.80rem" fw={700} style={{
+                                <Link href={`/${item.link}`} size="0.80rem" fw={700} style={{
                                     textDecoration: "none",
                                     color: content.productDescription ?
                                         (isHovered || isActive ? "darkred" : content.fontColor) :
@@ -110,10 +112,60 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
                                     cursor: "pointer",
                                 }}>
                                     {item.name}
-                                </Anchor>
+                                </Link>
                             </Group>
                         );
                     })}
+                    
+                    {/* Wishlist icon with count */}
+                    <Group
+                        gap={5}
+                        style={{
+                            color: content.productDescription ?
+                                (isHovered ? "darkred" : content.fontColor) :
+                                (isHovered ? "#ccc" : "white"),
+                            cursor: "pointer",
+                        }}
+                        onMouseEnter={() => setIsHovered(true)}
+                        onMouseLeave={() => setIsHovered(false)}
+                        onClick={() => router.push('/wishlist')}
+                    >
+                        {favoriteItems.length > 0 ? (
+                            <IoMdHeart size={20} color="red" />
+                        ) : (
+                            <IoMdHeartEmpty size={20} />
+                        )}
+                        <Text 
+                            size="0.80rem" 
+                            fw={700} 
+                            style={{
+                                textDecoration: "none",
+                                color: content.productDescription ?
+                                    (isHovered ? "darkred" : content.fontColor) :
+                                    (isHovered ? "#ccc" : "white"),
+                                cursor: "pointer",
+                            }}
+                        >
+                            Wishlist
+                        </Text>
+                        {favoriteItems.length > 0 && (
+                            <Box
+                                style={{
+                                    background: 'red',
+                                    color: 'white',
+                                    borderRadius: '50%',
+                                    width: '18px',
+                                    height: '18px',
+                                    fontSize: '12px',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                }}
+                            >
+                                {favoriteItems.length}
+                            </Box>
+                        )}
+                    </Group>
                 </Group>
             </Flex>
 
@@ -125,20 +177,25 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
                         const isActive = linkItem.name === navLinks.activeName;
                         if (linkItem.name === "Shop") {
                             return (
-                                <DropDown
-                                    href={linkItem.href}
-                                    key={index}
-                                    index={index}
-                                    name={linkItem.name}
-                                    hoverIndex={navLinks.hoverIndex}
-                                    onEnter={navLinks.onEnter}
-                                    onLeave={navLinks.onLeave}
-                                    isDarkNav={isDarkNav}
-                                />
+                                <Link key={index} href={`/${linkItem.href}`} style={{
+                                    textDecoration: "none",
+                                    marginTop: "1rem",
+                                }}>
+                                    <DropDown
+                                        key={index}
+                                        index={index}
+                                        name={linkItem.name}
+                                        hoverIndex={navLinks.hoverIndex}
+                                        onEnter={navLinks.onEnter}
+                                        onLeave={navLinks.onLeave}
+                                        isDarkNav={isDarkNav}
+                                    />
+                                </Link>
+
                             );
                         }
                         return (
-                            <Anchor
+                            <Link
                                 pb="1rem"
                                 key={index}
                                 href={linkItem.href}
@@ -149,30 +206,13 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
 
                             >
                                 {linkItem.name}
-                            </Anchor>
+                            </Link>
                         );
                     })}
                 </Group>
 
                 <Group gap="xl">
-                    {icons.map((item, index) => {
-                        const isHovered = index === navIcons.hoverIndex;
-                        return (
-                            <Box
-                                key={index}
-                                style={{
-                                    color: content.productDescription ?
-                                        (isHovered ? "darkred" : content.fontColor) :
-                                        (isHovered ? "red" : "white"), textDecoration: "none",
-                                    cursor: "pointer",
-                                }}
-                                onMouseEnter={navIcons.onEnter(index)}
-                                onMouseLeave={navIcons.onLeave}
-                            >
-                                {item.icon}
-                            </Box>
-                        );
-                    })}
+                    <AddToCart fontColor={content.fontColor} productDescription={content.productDescription} />
                 </Group>
             </Flex>
 
@@ -180,38 +220,55 @@ const Navbar = ({ content, isDarkNav, subCategory }) => {
             {isCustom && (
                 <Flex direction={"column"} gap={"md"} mt={"5rem"}>
                     <Flex gap={"md"} size="0.7rem" style={{ fontWeight: 500 }} align={"center"}>
-                        <Anchor href="/" style={{
+                        <Link href="/" style={{
                             textDecoration: "none",
-                            fontSize: "0.9rem"
-                        }} c={"red"}>
-                            Home
-                        </Anchor>
-                        <Text fs={"0.9rem"}>&gt;</Text>
-                        <Anchor href={content.path} c={subCategory ? "red" : (isHovered ? "white" : "#ccc")} style={{
                             fontSize: "0.9rem",
-                            textDecoration: "none",
-                            fontWeight: "500"
-                        }}
-                            onMouseEnter={() => setIsHovered(true)}
-                            onMouseLeave={() => setIsHovered(false)}
-                        >
-                            {content.link}
-                        </Anchor>
+                            color: "red",
+                        }}>
+                            Home
+                        </Link>
+                        <Text fs={"0.9rem"}>&gt;</Text>
+                        {
+                            content.path === "Shop" || content.path === "shop" ?
+                                <Text style={{
+                                    cursor: "pointer",
+                                    fontSize: "0.9rem",
+                                    textDecoration: "none",
+                                    fontWeight: "500",
+                                    color: subCategory ? "red" : (isHovered ? "white" : "#ccc")
+                                }}
+                                    onMouseEnter={() => setIsHovered(true)}
+                                    onMouseLeave={() => setIsHovered(false)}
+                                    onClick={() => router.replace("/shop")} >Shop</Text> :
+
+                                <Link href={content.path} style={{
+                                    fontSize: "0.9rem",
+                                    textDecoration: "none",
+                                    fontWeight: "500",
+                                    color: subCategory ? "red" : (isHovered ? "white" : "#ccc")
+                                }}
+                                    onMouseEnter={() => setIsHovered(true)}
+                                    onMouseLeave={() => setIsHovered(false)}
+                                >
+                                    {content.link}
+                                </Link>
+                        }
                         {
                             subCategory && (
                                 <>
                                     <Text fs={"0.9rem"}>&gt;</Text>
-                                    <Anchor href={subCategory} style={{
+                                    <Text style={{
                                         fontSize: "0.9rem",
                                         textDecoration: "none",
                                         color: isHovered ? "white" : "#ccc",
-                                        fontWeight: "500"
+                                        fontWeight: "500",
+                                        cursor: "pointer"
                                     }}
                                         onMouseEnter={() => setIsHovered(true)}
                                         onMouseLeave={() => setIsHovered(false)}
                                     >
-                                        {subCategory}
-                                    </Anchor>
+                                        {subCategory.charAt(0).toUpperCase() + subCategory.slice(1)}
+                                    </Text>
                                 </>
                             )
                         }

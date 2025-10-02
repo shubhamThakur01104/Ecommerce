@@ -1,30 +1,36 @@
-"use client"
+"use client";
 
-import Navbar from '@/components/Navbar'
-import React from 'react'
-import '@mantine/core/styles.css'
-import DisplayProducts from '@/components/DisplayProducts'
-import Features from '@/components/Features'
-import Footer from '@/components/Footer'
-const subCategoryBg = "/Perfume9.jpg"
+import Navbar from "@/components/Layout/Navbar.jsx";
+import React from "react";
+import "@mantine/core/styles.css";
+import DisplayProducts from "@/components/Product/DisplayProducts.jsx";
+import Features from "@/components/UI/Features.jsx";
+import Footer from "@/components/Layout/Footer.jsx";
+import { useParams } from "next/navigation";
 
+const subCategoryBg = "/Perfume9.jpg";
 
-const page = () => {
+const Page = () => {
+    const params = useParams();
+    console.log("SubCategory:", params?.subCategory);
+
     const content = {
         height: "60vh",
         link: "Shop",
         path: "Shop",
         bg: subCategoryBg,
-        isImg: true
-    }
+        isImg: true,
+        subCategory: true
+    };
+
     return (
         <>
-            <Navbar subCategory={"Belts"} content={content} isDarkNav={"false"} />
+            <Navbar subCategory={params?.subCategory} content={content} isDarkNav={true} />
             <DisplayProducts />
             <Features />
             <Footer />
         </>
-    )
-}
+    );
+};
 
-export default page
+export default Page;

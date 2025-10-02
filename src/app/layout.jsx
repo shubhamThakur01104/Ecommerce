@@ -1,7 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { MantineProvider } from "@mantine/core";
-import "../styles/footer.module.css"
+import { Providers } from "./providers.js";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,14 +33,16 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body>
-        <MantineProvider 
-        withGlobalStyles
-         withNormalizeCSS
+        <MantineProvider
+          withGlobalStyles
+          withNormalizeCSS
           theme={{
             fontFamily: "Plus Jakarta Sans, Unbounded",
           }}
         >
-          {children}
+          <Providers>
+            {children}
+          </Providers>
         </MantineProvider>
       </body>
     </html>

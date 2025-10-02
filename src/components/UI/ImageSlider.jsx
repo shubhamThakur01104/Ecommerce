@@ -12,18 +12,16 @@ import { Image, Box } from '@mantine/core';
 import { FaArrowLeft } from "react-icons/fa";
 import { FaArrowRight } from "react-icons/fa";
 
+export default function ImageSlider({ images = [] }) {
+    // Use passed images or fallback to default images
+    const sliderImages = images.length > 0 ? images : [
+        "/Bag7.jpg",
+        "/Bag11.jpeg",
+        "/Bag9.jpg",
+        "/Bag10.jpeg",
+        "/Bag8.jpg"
+    ];
 
-const bag1 = "/Bag7.jpg"
-const bag2 = "/Bag11.jpeg"
-const bag3 = "/Bag9.jpg"
-const bag4 = "/Bag10.jpeg"
-const bag5 = "/Bag8.jpg"
-
-const images = [
-    bag1, bag2, bag3, bag4, bag5
-]
-
-export default function ImageSlider() {
     return (
         <Box pos={"relative"} className='container' h={"fit-content"}>
             <Swiper
@@ -43,7 +41,7 @@ export default function ImageSlider() {
                 }}
             >
                 {
-                    images.map((ele, index) => (
+                    sliderImages.map((ele, index) => (
                         <SwiperSlide key={index}>
                             <Image src={ele} w={"100%"} h={"100%"} style={{
                                 backgroundPosition: "center",
@@ -53,12 +51,9 @@ export default function ImageSlider() {
                         </SwiperSlide>
                     ))
                 }
-
-
             </Swiper>
             <div className='custom-prev'> <FaArrowLeft size={20} /> </div>
             <div className='custom-next'> <FaArrowRight size={20} /> </div>
-
         </Box>
     );
 }

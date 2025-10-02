@@ -1,13 +1,13 @@
 "use client";
 
 import { Stack } from "@mantine/core";
-import Navbar from "@/components/Navbar"
+import Navbar from "@/components/Layout/Navbar.jsx"
 import '@mantine/core/styles.css';
-import HeroSection from "@/sections/HeroSection";
-import Footer from "@/components/Footer";
-import FeaturedProducts from "@/sections/FeaturedProducts";
-import Features from "@/components/Features";
-import FutureProducts from "@/sections/FutureProducts";
+import HeroSection from "@/components/Sections/HeroSection.jsx";
+import Footer from "@/components/Layout/Footer.jsx";
+import FeaturedProducts from "@/components/Sections/FeaturedProducts.jsx";
+import Features from "@/components/UI/Features.jsx";
+import FutureProducts from "@/components/Sections/FutureProducts.jsx";
 
 export default function Home() {
   const content = {

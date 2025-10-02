@@ -6,3 +6,114 @@
 html {
     overflow-y: scroll;
 }
+
+/* Notification Animations */
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bounceIn {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Custom notification container styling */
+.mantine-Notification-root {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.mantine-Notification-notification {
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    animation: bounceIn 0.5s ease-out;
+}
+
+.mantine-Notification-notification:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+/* Enhanced notification styling */
+.mantine-Notification-notification::before {
+    display: none;
+}
+
+.mantine-Notification-notification.success {
+    border-left: 4px solid #228B22 !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 255, 240, 0.95));
+}
+
+.mantine-Notification-notification.error {
+    border-left: 4px solid #B22222 !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 240, 0.95));
+}
+
+.mantine-Notification-notification.info {
+    border-left: 4px solid #1E90FF !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(240, 248, 255, 0.95));
+}
+
+.mantine-Notification-notification.warning {
+    border-left: 4px solid #FF8C00 !important;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 248, 240, 0.95));
+}
+
+.mantine-Notification-title {
+    font-weight: 700 !important;
+    font-size: 16px !important;
+    letter-spacing: 0.5px;
+}
+
+.mantine-Notification-description {
+    font-size: 14px !important;
+    line-height: 1.5 !important;
+    color: #555 !important;
+}
+
+.mantine-Notification-closeButton {
+    transform: scale(1.2);
+    transition: all 0.2s ease;
+}
+
+.mantine-Notification-closeButton:hover {
+    transform: scale(1.3) rotate(90deg);
+    background-color: rgba(0, 0, 0, 0.05);
+}

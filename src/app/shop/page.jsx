@@ -1,9 +1,9 @@
 "use client"
 
-import DisplayProducts from '@/components/DisplayProducts';
-import Features from '@/components/Features';
-import Footer from '@/components/Footer'
-import Navbar from '@/components/Navbar'
+import DisplayProducts from '@/components/Product/DisplayProducts.jsx';
+import Features from '@/components/UI/Features.jsx';
+import Footer from '@/components/Layout/Footer.jsx'
+import Navbar from '@/components/Layout/Navbar.jsx'
 import '@mantine/core/styles.css';
 import React from 'react'
 const shopBg = "/ShopBg.jpg"

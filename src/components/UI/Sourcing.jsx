@@ -1,6 +1,6 @@
-import { contentData } from '@/data/contentData'
+import { contentData } from '@/data/contentData.js'
 import { Flex, Box, Stack, Text, Title } from '@mantine/core';
-import ImgModal from './ImgModal';
+import ImgModal from './ImgModal.jsx';
 
 const Sourcing = ({ img, bg, fc, reverse, page }) => {
     const content = contentData.find((c) => c.id === page);

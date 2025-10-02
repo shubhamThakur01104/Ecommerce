@@ -9,7 +9,6 @@ import {
     TextInput,
     Select,
     Group,
-    Button,
     Grid,
     Text,
     Stack,
@@ -20,9 +19,7 @@ import {
     Checkbox,
     Paper,
     Container,
-    NumberInput,
     Stepper,
-    Progress,
     ActionIcon,
     Flex,
 } from "@mantine/core";
@@ -42,29 +39,17 @@ import {
     IconMail,
 } from "@tabler/icons-react";
 import '@mantine/core/styles.css';
-import Footer from "@/components/Footer";
-import Navbar from "@/components/Navbar";
-
+import Footer from "@/components/Layout/Footer.jsx";
+import Navbar from "@/components/Layout/Navbar.jsx";
+import { useSelector, useDispatch } from 'react-redux';
+import { updateQuantity, deleteFromCart } from '@/store/slices/cartSlice.js';
+import ButtonComponent from '@/components/UI/Button.jsx';
 
 const CheckoutPage = () => {
     const [activeTab, setActiveTab] = useState("address");
     const [activeStep, setActiveStep] = useState(0);
-    const [orderItems, setOrderItems] = useState([
-        {
-            id: 1,
-            name: "Premium Wireless Headphones",
-            price: 12999,
-            quantity: 1,
-            image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=150&h=150&fit=crop&crop=center",
-        },
-        {
-            id: 2,
-            name: "Smart Watch Series 8",
-            price: 24999,
-            quantity: 1,
-            image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=150&h=150&fit=crop&crop=center",
-        },
-    ]);
+    const cartItems = useSelector((state) => state.cart.items);
+    const dispatch = useDispatch();
 
     const [formData, setFormData] = useState({
         fullName: "",
@@ -81,21 +66,33 @@ const CheckoutPage = () => {
         nameOnCard: "",
     });
 
-    const updateQuantity = (id, newQuantity) => {
-        if (newQuantity < 1) return;
-        setOrderItems(items =>
-            items.map(item =>
-                item.id === id ? { ...item, quantity: newQuantity } : item
-            )
-        );
+    // Use real cart data from Redux store
+    const orderItems = cartItems.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        image: item.images[0],
+        totalPrice: item.totalPrice
+    }));
+
+    const updateItemQuantity = (id, newQuantity) => {
+        if (newQuantity < 1) {
+            // If quantity is less than 1, remove the item
+            dispatch(deleteFromCart(id));
+        } else {
+            // Update the item quantity
+            dispatch(updateQuantity({ id, quantity: newQuantity }));
+        }
     };
 
     const removeItem = (id) => {
-        setOrderItems(items => items.filter(item => item.id !== id));
+        // Completely remove the item from cart
+        dispatch(deleteFromCart(id));
     };
 
-    const subtotal = orderItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
-    const shipping = 299;
+    const subtotal = cartItems.reduce((sum, item) => sum + item.totalPrice, 0);
+    const shipping = 0; // Free shipping
     const tax = Math.round(subtotal * 0.18);
     const total = subtotal + shipping + tax;
 
@@ -130,7 +127,7 @@ const CheckoutPage = () => {
                 <Card radius="xl" p="xl" mb="xl">
                     <Group justify="space-between" align="center">
                         <Box>
-                            <Title order={1} fw={700} c="dark" size="2rem">
+                            <Title order={1} fw={700} c="dark" ff="Unbounded" size="2rem">
                                 Checkout
                             </Title>
                             <Text c="dimmed" size="lg" mt="xs">
@@ -172,7 +169,7 @@ const CheckoutPage = () => {
                                 <Card radius="xl" p="xl">
                                     <Group mb="xl">
                                         <IconMapPin size={24} color="#fd7e14" />
-                                        <Title order={2} fw={600}>
+                                        <Title order={2} fw={600} ff="Unbounded">
                                             Shipping Address
                                         </Title>
                                     </Group>
@@ -278,15 +275,11 @@ const CheckoutPage = () => {
                                     </Stack>
 
                                     <Group justify="flex-end" mt="xl">
-                                        <Button
-                                            size="lg"
-                                            radius="md"
-                                            variant="gradient"
-                                            gradient={{ from: 'blue', to: 'cyan' }}
+                                        <ButtonComponent
+                                            data="Continue to Payment"
                                             onClick={handleNextStep}
-                                        >
-                                            Continue to Payment
-                                        </Button>
+                                            size="lg"
+                                        />
                                     </Group>
                                 </Card>
                             </Tabs.Panel>
@@ -296,7 +289,7 @@ const CheckoutPage = () => {
                                 <Card radius="xl" p="xl">
                                     <Group mb="xl">
                                         <IconCreditCard size={24} color="#fd7e14" />
-                                        <Title order={2} fw={600}>
+                                        <Title order={2} fw={600} ff="Unbounded">
                                             Payment Method
                                         </Title>
                                     </Group>
@@ -340,7 +333,7 @@ const CheckoutPage = () => {
 
                                         {formData.paymentMethod === "card" && (
                                             <Box mt="xl">
-                                                <Title order={4} mb="md">Card Details</Title>
+                                                <Title order={4} mb="md" ff="Unbounded">Card Details</Title>
                                                 <Grid gutter="md">
                                                     <Grid.Col span={12}>
                                                         <TextInput
@@ -392,23 +385,17 @@ const CheckoutPage = () => {
                                     </Stack>
 
                                     <Group justify="space-between" mt="xl">
-                                        <Button
-                                            variant="outline"
-                                            size="lg"
-                                            radius="md"
+                                        <ButtonComponent
+                                            data="Back to Address"
+                                            color="gray"
                                             onClick={handlePrevStep}
-                                        >
-                                            Back to Address
-                                        </Button>
-                                        <Button
                                             size="lg"
-                                            radius="md"
-                                            variant="gradient"
-                                            gradient={{ from: 'blue', to: 'cyan' }}
+                                        />
+                                        <ButtonComponent
+                                            data="Review Order"
                                             onClick={handleNextStep}
-                                        >
-                                            Review Order
-                                        </Button>
+                                            size="lg"
+                                        />
                                     </Group>
                                 </Card>
                             </Tabs.Panel>
@@ -418,7 +405,7 @@ const CheckoutPage = () => {
                                 <Card radius="xl" p="xl">
                                     <Group mb="xl">
                                         <IconClipboardCheck size={24} color="#fd7e14" />
-                                        <Title order={2} fw={600}>
+                                        <Title order={2} fw={600} ff="Unbounded">
                                             Review Your Order
                                         </Title>
                                     </Group>
@@ -426,7 +413,7 @@ const CheckoutPage = () => {
                                     <Grid gutter="xl">
                                         <Grid.Col span={12}>
                                             <Paper withBorder p="lg" radius="md">
-                                                <Title order={4} mb="md">Shipping Address</Title>
+                                                <Title order={4} mb="md" ff="Unbounded">Shipping Address</Title>
                                                 <Text size="sm" c="dimmed">
                                                     {formData.fullName || "John Doe"}<br />
                                                     {formData.address || "123 Main Street"}<br />
@@ -438,7 +425,7 @@ const CheckoutPage = () => {
 
                                         <Grid.Col span={12}>
                                             <Paper withBorder p="lg" radius="md">
-                                                <Title order={4} mb="md">Payment Method</Title>
+                                                <Title order={4} mb="md" ff="Unbounded">Payment Method</Title>
                                                 <Text size="sm" c="dimmed" tt="capitalize">
                                                     {formData.paymentMethod === "card" ? "Credit/Debit Card" :
                                                         formData.paymentMethod === "upi" ? "UPI Payment" :
@@ -454,23 +441,17 @@ const CheckoutPage = () => {
                                     </Grid>
 
                                     <Group justify="space-between" mt="xl">
-                                        <Button
-                                            variant="outline"
-                                            size="lg"
-                                            radius="md"
+                                        <ButtonComponent
+                                            data="Back to Payment"
+                                            color="gray"
                                             onClick={handlePrevStep}
-                                        >
-                                            Back to Payment
-                                        </Button>
-                                        <Button
                                             size="lg"
-                                            radius="md"
-                                            variant="gradient"
-                                            gradient={{ from: 'green', to: 'teal' }}
-                                            leftSection={<IconCheck size={20} />}
-                                        >
-                                            Place Order ₹{total.toLocaleString()}
-                                        </Button>
+                                        />
+                                        <ButtonComponent
+                                            data={`Place Order $${total.toFixed(2)}`}
+                                            onClick={() => alert('Order placed successfully!')}
+                                            size="lg"
+                                        />
                                     </Group>
                                 </Card>
                             </Tabs.Panel>
@@ -482,7 +463,7 @@ const CheckoutPage = () => {
                         <Card radius="xl" p="xl" pos="sticky" top="2rem">
                             <Group mb="lg">
                                 <IconShoppingCart size={24} color="#fd7e14" />
-                                <Title order={3} fw={600}>
+                                <Title order={3} fw={600} ff="Unbounded">
                                     Order Summary
                                 </Title>
                             </Group>
@@ -503,14 +484,14 @@ const CheckoutPage = () => {
                                                     {item.name}
                                                 </Text>
                                                 <Text size="xs" c="dimmed" mt="xs">
-                                                    ₹{item.price.toLocaleString()} each
+                                                    ${item.price.toFixed(2)} each
                                                 </Text>
                                                 <Group justify="space-between" mt="xs">
                                                     <Group gap="xs">
                                                         <ActionIcon
                                                             variant="outline"
                                                             size="sm"
-                                                            onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                                                            onClick={() => updateItemQuantity(item.id, item.quantity - 1)}
                                                         >
                                                             <IconMinus size={12} />
                                                         </ActionIcon>
@@ -520,7 +501,7 @@ const CheckoutPage = () => {
                                                         <ActionIcon
                                                             variant="outline"
                                                             size="sm"
-                                                            onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                                                            onClick={() => updateItemQuantity(item.id, item.quantity + 1)}
                                                         >
                                                             <IconPlus size={12} />
                                                         </ActionIcon>
@@ -545,21 +526,21 @@ const CheckoutPage = () => {
                             <Stack gap="xs">
                                 <Group justify="space-between">
                                     <Text>Subtotal</Text>
-                                    <Text>₹{subtotal.toLocaleString()}</Text>
+                                    <Text>${subtotal.toFixed(2)}</Text>
                                 </Group>
                                 <Group justify="space-between">
                                     <Text>Shipping</Text>
-                                    <Text>₹{shipping}</Text>
+                                    <Text>{shipping > 0 ? `$${shipping.toFixed(2)}` : 'Free'}</Text>
                                 </Group>
                                 <Group justify="space-between">
                                     <Text>Tax (18%)</Text>
-                                    <Text>₹{tax.toLocaleString()}</Text>
+                                    <Text>${tax.toFixed(2)}</Text>
                                 </Group>
                                 <Divider my="xs" />
                                 <Group justify="space-between">
                                     <Text fw={700} size="lg">Total</Text>
-                                    <Text fw={700} size="lg" c="red">
-                                        ₹{total.toLocaleString()}
+                                    <Text fw={700} size="lg" c="orange">
+                                        ${total.toFixed(2)}
                                     </Text>
                                 </Group>
                             </Stack>

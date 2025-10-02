@@ -1,0 +1,19 @@
+.outlined {
+  color: grey;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.filled {
+  color: red;
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+/* Add loading state styles */
+.loading {
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}

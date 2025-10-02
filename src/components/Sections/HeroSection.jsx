@@ -1,11 +1,12 @@
 "use client";
 
-import ButtonComponent from '@/components/Button';
+import ButtonComponent from '@/components/UI/Button.jsx';
 import { Flex, Group, Text, Title, Image, Box } from '@mantine/core';
 import React from 'react';
-import CountingNumbers from '@/utils/CountingNumbers.utils';
+import CountingNumbers from '@/utils/CountingNumbers.utils.jsx';
 import { useInView } from 'react-intersection-observer';
 import styles from "@/styles/image.module.css"
+import Link from 'next/link';
 
 
 const HeroSection = () => {
@@ -24,8 +25,9 @@ const HeroSection = () => {
                 <Text ff="Unbounded">
                     Accessories that define your presence — from bold silhouettes to subtle details, shop the collection that completes your look.
                 </Text>
-
-                <ButtonComponent data="Visit Shop" />
+                <Link href={"shop"}>
+                    <ButtonComponent data="Visit Shop" />
+                </Link>
 
                 <Flex ref={ref} gap="md" h={"fit-content"} mt={"lg"}>
                     {inView && (

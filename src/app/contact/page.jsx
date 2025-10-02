@@ -1,13 +1,12 @@
-
 "use client";
 
-import Features from '@/components/Features';
-import Footer from '@/components/Footer';
-import Form from '@/components/Form';
-import Navbar from '@/components/Navbar';
-import ContactDescription from '@/sections/ContactDescription';
-import ContactSection from '@/sections/ContactSection';
-import ImageDisplay from '@/sections/ImageDisplay';
+import Features from '@/components/UI/Features.jsx';
+import Footer from '@/components/Layout/Footer.jsx';
+import Form from '@/components/UI/Form.jsx';
+import Navbar from '@/components/Layout/Navbar.jsx';
+import ContactDescription from '@/components/Sections/ContactDescription.jsx';
+import ContactSection from '@/components/Sections/ContactSection.jsx';
+import ImageDisplay from '@/components/Sections/ImageDisplay.jsx';
 import '@mantine/core/styles.css';
 import React from 'react';
 const contactUsBg = "/ContactUsBackgroundImage.avif"

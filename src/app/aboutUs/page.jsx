@@ -1,11 +1,11 @@
 "use client";
 
-import Features from '@/components/Features';
-import Footer from '@/components/Footer';
-import Navbar from '@/components/Navbar';
-import AboutUs from '@/sections/AboutUs';
-import ImageDisplay from '@/sections/ImageDisplay';
-import MakingProcess from '@/sections/MakingProcess';
+import Features from '@/components/UI/Features.jsx';
+import Footer from '@/components/Layout/Footer.jsx';
+import Navbar from '@/components/Layout/Navbar.jsx';
+import AboutUs from '@/components/Sections/AboutUs.jsx';
+import ImageDisplay from '@/components/Sections/ImageDisplay.jsx';
+import MakingProcess from '@/components/Sections/MakingProcess.jsx';
 import '@mantine/core/styles.css';
 import React from 'react';
 const aboutUsBg = "/AboutUsBG.jpg"
